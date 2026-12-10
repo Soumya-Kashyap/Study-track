@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTrack – Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div>
+            <h1 class="logo">📘 StudyTrack</h1>
+            <p class="subtitle">Plan your day. Track your progress.</p>
+        </div>
+        <p id="currentDate" class="date"></p>
+    </header>
+
+    <main class="container">
+        <!-- Statistics -->
+        <section class="stats" aria-label="Statistics">
+            <div class="card stat-card">
+                <span class="stat-label">Total Tasks</span>
+                <span class="stat-value" id="statTotal">0</span>
+            </div>
+            <div class="card stat-card">
+                <span class="stat-label">Completed</span>
+                <span class="stat-value" id="statCompleted">0</span>
+            </div>
+            <div class="card stat-card">
+                <span class="stat-label">Pending</span>
+                <span class="stat-value" id="statPending">0</span>
+            </div>
+            <div class="card stat-card">
+                <span class="stat-label">Completion Rate</span>
+                <span class="stat-value" id="statRate">0%</span>
+            </div>
+        </section>
+
+        <!-- Error message (shown when backend is down) -->
+        <p id="message" class="message" hidden></p>
+
+        <!-- Add task form -->
+        <section class="card">
+            <h2>Add New Task</h2>
+            <form id="taskForm" class="task-form">
+                <input type="text" id="title" placeholder="Task title (required)" maxlength="255" required>
+
+                <select id="subject">
+                    <option>Java</option>
+                    <option>DSA</option>
+                    <option>SQL</option>
+                    <option>HTML/CSS</option>
+                    <option>JavaScript</option>
+                    <option>Other</option>
+                </select>
+
+                <select id="priority">
+                    <option>Low</option>
+                    <option selected>Medium</option>
+                    <option>High</option>
+                </select>
+
+                <input type="date" id="dueDate">
+
+                <button type="submit" class="btn btn-primary">Add Task</button>
+            </form>
+        </section>
+
+        <!-- Search and filters -->
+        <section class="toolbar">
+            <input type="search" id="searchInput" placeholder="Search by title...">
+            <div class="filters">
+                <button class="btn filter-btn active" data-filter="all">All</button>
+                <button class="btn filter-btn" data-filter="pending">Pending</button>
+                <button class="btn filter-btn" data-filter="completed">Completed</button>
+            </div>
+        </section>
+
+        <!-- Task list -->
+        <section id="taskList" class="task-list" aria-live="polite"></section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
